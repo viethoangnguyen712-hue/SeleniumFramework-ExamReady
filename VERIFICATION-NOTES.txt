@@ -1,0 +1,29 @@
+KIEM TRA GOI SOURCE - 2026-12-15
+
+Nguon goc: SeleniumFramework_ExamReady_CARTFIX2.zip. Da giu nguyen cac file C# nghiep vu
+co test chay 20/20 tren may nguoi hoc; phan cap nhat tap trung vao Y6-Y10, scripts va tai lieu.
+
+Kiem tra static trong container:
+- ZIP goc khong loi CRC; csproj o root archive.
+- JSON hop le: Config/appsettings.json, TestData/login-data.json.
+- XML hop le: SeleniumFramework.csproj va hai RunSettings.
+- YAML workflow hop le; triggers push main, pull_request main, workflow_dispatch.
+- Actions versions da doi chieu tai release pages chinh thuc ngay 15/12/2026:
+  actions/checkout v7.0.1; actions/setup-dotnet v6.1.0; actions/upload-artifact v7.0.2;
+  browser-actions/setup-chrome v2.2.0.
+- 20 test case logic: 13 [Test] methods + 7 dong data JSON.
+- Khong co loi goi Thread.Sleep(...); co ParallelScope.Fixtures va Stopwatch.
+- Them HTML report generator, benchmark sequential/parallel CSV+HTML, wrappers .cmd,
+  pull request template, AI review, GitHub publishing/profile, checklist va report Word.
+- Bao cao Word da render va xem 8 trang; khong thay trang loi layout/clip/blank.
+
+Ket qua test local do nguoi hoc cung cap trong hoi thoai:
+- dotnet build: Succeeded.
+- Test total 20; Passed 20; Failed 0; Skipped 0; Duration 19.2 seconds.
+- TRX tren may nguoi hoc: TestResults/TestResults.trx.
+
+Gioi han xac minh:
+Container dong goi khong co .NET SDK hoac PowerShell (pwsh), nen khong the chay lai dotnet build/test,
+khong the thuc thi cac script PowerShell va khong the chay Selenium browser tai day.
+GitHub Actions/PR/profile cung can repository va tai khoan cua nguoi hoc. Khong co CI, PR,
+profile hay anh minh chung gia trong goi. Nguoi hoc phai chay benchmark va thao tac GitHub that.

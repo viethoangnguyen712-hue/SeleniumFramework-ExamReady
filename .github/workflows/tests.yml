@@ -1,0 +1,80 @@
+name: Selenium NUnit Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selenium-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chrome-headless-tests:
+    name: Build and test / Chrome Headless
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      TEST_BROWSER: Chrome
+      TEST_HEADLESS: 'true'
+      TEST_TIMEOUT: '25'
+      TEST_ENV: CI
+      TEST_ARTIFACTS_DIR: ${{ github.workspace }}/TestResults/FrameworkArtifacts
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Chrome and matching ChromeDriver
+        uses: browser-actions/setup-chrome@v2.2.0
+        with:
+          chrome-version: stable
+          install-dependencies: true
+          install-chromedriver: true
+
+      - name: Print tool versions
+        run: |
+          dotnet --version
+          chrome --version || google-chrome --version || true
+          chromedriver --version || true
+
+      - name: Restore
+        run: dotnet restore SeleniumFramework.csproj
+
+      - name: Build
+        run: dotnet build SeleniumFramework.csproj --configuration Release --no-restore
+
+      - name: Run UI tests
+        run: dotnet test SeleniumFramework.csproj --configuration Release --no-build --logger "trx;LogFileName=ci-tests.trx" --results-directory TestResults
+
+      - name: Generate HTML report
+        if: always()
+        shell: pwsh
+        run: |
+          $trx = Join-Path $PWD 'TestResults/ci-tests.trx'
+          if (Test-Path $trx) {
+            ./Scripts/Generate-TrxHtmlReport.ps1 -TrxPath $trx -OutputPath 'TestResults/ci-report.html'
+          } else {
+            Write-Warning 'No TRX file found; inspect the preceding restore/build/test logs.'
+          }
+
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: selenium-test-artifacts-${{ github.run_number }}
+          path: TestResults/
+          if-no-files-found: warn
+          retention-days: 14

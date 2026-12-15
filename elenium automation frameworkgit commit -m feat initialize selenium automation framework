@@ -1,0 +1,54 @@
+ .github/pull_request_template.md                   |  22 [32m+++[m
+ .github/workflows/tests.yml                        |  80 [32m++++++++++[m
+ .gitignore                                         |  12 [32m++[m
+ BAT_DAU_TAI_DAY.txt                                |  34 [32m++++[m
+ Config/AppConfig.cs                                |  71 [32m+++++++++[m
+ Config/appsettings.json                            |   7 [32m+[m
+ Core/BaseTest.cs                                   |  95 [32m+++++++++++[m
+ Core/DriverFactory.cs                              |  55 [32m+++++++[m
+ Core/TestArtifacts.cs                              |  55 [32m+++++++[m
+ Docs/AI-REVIEW.md                                  | 117 [32m++++++++++++++[m
+ ...Cao_Assignment_SeleniumFramework_ExamReady.docx | Bin [31m0[m -> [32m48124[m bytes
+ Docs/CONFLICT-RESOLUTION-LOG.md                    |  15 [32m++[m
+ Docs/Docs/AI-REVIEW.md                             | 170 [32m++++++++++++++++++++[m
+ Docs/Docs/BENCHMARK-RESULTS.md                     |  14 [32m++[m
+ ...Cao_Assignment_SeleniumFramework_ExamReady.docx | Bin [31m0[m -> [32m48883[m bytes
+ .../Docs/Bao_Cao_Y7_Khai_Thac_AI_Co_Kiem_Soat.docx | Bin [31m0[m -> [32m42656[m bytes
+ Docs/Docs/PROJECT-STATUS.md                        |  25 [32m+++[m
+ Docs/Docs/Y7-EVIDENCE-CHECKLIST.md                 |  25 [32m+++[m
+ Docs/Docs/Y7-ORAL-DEFENSE.md                       |  40 [32m+++++[m
+ Docs/EXAM-QUICK-GUIDE.md                           |  93 [32m+++++++++++[m
+ Docs/GIT-WORKFLOW.md                               | 118 [32m++++++++++++++[m
+ Docs/GITHUB-PUBLISH.md                             |  70 [32m+++++++++[m
+ Docs/PROFILE-README-TEMPLATE.md                    |  22 [32m+++[m
+ Docs/PROJECT-STATUS.md                             |  30 [32m++++[m
+ Docs/SUBMISSION-CHECKLIST.md                       |  57 [32m+++++++[m
+ Docs/Y6-RUNBOOK.md                                 |  81 [32m++++++++++[m
+ Pages/BasePage.cs                                  |  79 [32m++++++++++[m
+ Pages/CartPage.cs                                  |  68 [32m++++++++[m
+ Pages/CheckoutPage.cs                              |  40 [32m+++++[m
+ Pages/InventoryPage.cs                             |  68 [32m++++++++[m
+ Pages/LoginPage.cs                                 |  35 [32m+++++[m
+ Pages/ProductDetailsPage.cs                        |  21 [32m+++[m
+ Properties/AssemblyInfo.cs                         |   5 [32m+[m
+ README.md                                          | 174 [32m+++++++++++++++++++++[m
+ RunSettings/Parallel.runsettings                   |   6 [32m+[m
+ RunSettings/Sequential.runsettings                 |   6 [32m+[m
+ Scripts/Generate-TrxHtmlReport.ps1                 |  63 [32m++++++++[m
+ Scripts/compare-execution.cmd                      |   7 [32m+[m
+ Scripts/compare-execution.ps1                      | 170 [32m++++++++++++++++++++[m
+ Scripts/generate-html-report.cmd                   |   7 [32m+[m
+ Scripts/run-tests.cmd                              |  30 [32m++++[m
+ Scripts/run-tests.ps1                              |  25 [32m+++[m
+ SeleniumFramework.csproj                           |  28 [32m++++[m
+ TestData/login-data.json                           |  44 [32m++++++[m
+ Tests/ApplicationSmokeTests.cs                     |  20 [32m+++[m
+ Tests/CheckoutTests.cs                             |  44 [32m++++++[m
+ Tests/InventoryTests.cs                            |  48 [32m++++++[m
+ Tests/LoginTests.cs                                |  54 [32m+++++++[m
+ Tests/ProductDetailsTests.cs                       |  34 [32m++++[m
+ Tests/ShoppingCartTests.cs                         |  58 [32m+++++++[m
+ VERIFICATION-NOTES.txt                             |  29 [32m++++[m
+ screenshots/README.md                              |  13 [32m++[m
+ screenshots/screenshots/README.md                  |  20 [32m+++[m
+ 53 files changed, 2504 insertions(+)

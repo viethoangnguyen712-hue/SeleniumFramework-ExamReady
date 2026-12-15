@@ -1,0 +1,34 @@
+BAT DAU O DAY - DOC TRUOC KHI CHAY
+
+1) Giai nen ZIP. Ben trong folder phai thay ngay:
+   SeleniumFramework.csproj, README.md, Config, Core, Pages, Tests, Docs, Scripts.
+   Khong cd vao folder con SeleniumFramework nao nua.
+
+2) Mo Windows Terminal/PowerShell tai folder vua giai nen. Kiem tra prompt dang o
+   folder co SeleniumFramework.csproj.
+
+3) Chay test local:
+   dotnet --version
+   dotnet restore .\SeleniumFramework.csproj
+   dotnet build .\SeleniumFramework.csproj
+   dotnet test .\SeleniumFramework.csproj
+
+4) Xuat TRX:
+   dotnet test .\SeleniumFramework.csproj --logger "trx;LogFileName=TestResults.trx" --results-directory .\TestResults
+
+5) Tao HTML report:
+   .\Scripts\generate-html-report.cmd
+
+6) Do thoi gian tuan tu/song song:
+   .\Scripts\compare-execution.cmd
+
+7) Neu muon chay nhanh ca bo bang CMD:
+   .\Scripts\run-tests.cmd
+
+Luu y:
+- Project target .NET 10. May can .NET 10 SDK va Chrome.
+- Lan dau Selenium Manager can Internet de chuan bi browser driver.
+- Cac file .cmd goi PowerShell voi ExecutionPolicy Bypass cho process, khong thay doi
+  chinh sach toan may.
+- Ket qua TRX/log/HTML se duoc luu trong TestResults.
+- Khong tu sua Assert de ep test xanh; hay xem log va screenshot truoc.

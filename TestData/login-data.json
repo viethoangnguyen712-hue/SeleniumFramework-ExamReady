@@ -1,0 +1,44 @@
+[
+  {
+    "Username": "standard_user",
+    "Password": "secret_sauce",
+    "ExpectedResult": "success",
+    "ExpectedMessage": ""
+  },
+  {
+    "Username": "locked_out_user",
+    "Password": "secret_sauce",
+    "ExpectedResult": "error",
+    "ExpectedMessage": "Sorry, this user has been locked out."
+  },
+  {
+    "Username": "invalid_user",
+    "Password": "wrong_pass",
+    "ExpectedResult": "error",
+    "ExpectedMessage": "Username and password do not match any user in this service"
+  },
+  {
+    "Username": "standard_user",
+    "Password": "wrong_pass",
+    "ExpectedResult": "error",
+    "ExpectedMessage": "Username and password do not match any user in this service"
+  },
+  {
+    "Username": "",
+    "Password": "secret_sauce",
+    "ExpectedResult": "error",
+    "ExpectedMessage": "Username is required"
+  },
+  {
+    "Username": "standard_user",
+    "Password": "",
+    "ExpectedResult": "error",
+    "ExpectedMessage": "Password is required"
+  },
+  {
+    "Username": "",
+    "Password": "",
+    "ExpectedResult": "error",
+    "ExpectedMessage": "Username is required"
+  }
+]
